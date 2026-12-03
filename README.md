@@ -1,6 +1,6 @@
 # TiFcolors2
 
-Mixer de culori standalone pentru TiFgames. Alege două culori arbitrare, modifică proporția lor și vezi rezultatul în timp real.
+Mixer universal de culori standalone pentru TiFgames. Alege două culori arbitrare, modifică proporția lor și vezi rezultatul în timp real.
 
 - HTML, CSS și JavaScript într-un singur `index.html`
 - selectoare native de culoare și coduri hexazecimale
