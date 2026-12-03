@@ -5,4 +5,4 @@ Mixer universal de culori standalone pentru TiFgames. Interfața are doar trei z
 - HTML, CSS și JavaScript într-un singur `index.html`
 - click pe zonele laterale pentru selectoare native de culoare
 - orice culoare RGB/HEX poate fi aleasă
-- layout responsive: culoarea 1 în stânga, mixul în centru, culoarea 2 în dreapta
+- cele trei zone rămân pe același rând, în ordinea stânga–mijloc–dreapta, pe orice dispozitiv; pe ecrane foarte înguste se derulează orizontal
