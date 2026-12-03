@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#10162f">
+  <title>TiFcolors2 — Mixer de culori</title>
+  <style>
+    :root { --ink:#f7f8ff; --muted:#aeb8d8; --panel:rgba(22,31,67,.82); --line:rgba(255,255,255,.14); --accent:#7de3ff; }
+    * { box-sizing:border-box; }
+    html,body { margin:0; min-height:100%; }
+    body { font-family: ui-rounded, "Avenir Next", system-ui, sans-serif; color:var(--ink); background:radial-gradient(circle at 50% -10%, #394a8f 0, #151b3d 42%, #080b1b 100%); }
+    button,input { font:inherit; }
+    button { cursor:pointer; }
+    .app { width:min(1120px,100%); margin:auto; padding:24px clamp(16px,4vw,48px) 40px; }
+    header { text-align:center; }
+    .eyebrow { color:var(--accent); letter-spacing:.18em; text-transform:uppercase; font-weight:800; font-size:.75rem; }
+    h1 { margin:.25rem 0 .4rem; font-size:clamp(2rem,6vw,4rem); line-height:1; }
+    .intro { margin:0 auto 22px; color:var(--muted); max-width:620px; font-size:clamp(1rem,2vw,1.2rem); }
+    .mixer { display:grid; grid-template-columns:1fr minmax(170px, .75fr) 1fr; gap:clamp(12px,3vw,34px); align-items:center; }
+    .panel { background:var(--panel); border:1px solid var(--line); border-radius:28px; padding:20px; box-shadow:0 20px 50px #0004; }
+    .panel h2 { font-size:1.05rem; margin:0 0 15px; text-align:center; }
+    .swatch { aspect-ratio:1; width:100%; border-radius:22px; border:3px solid #fff8; box-shadow:inset 0 0 0 1px #0003, 0 12px 30px #0005; min-height:150px; }
+    .hex { display:block; text-align:center; font-variant-numeric:tabular-nums; letter-spacing:.08em; margin:12px 0; color:#fff; font-weight:800; }
+    .picker { display:flex; gap:9px; align-items:center; justify-content:center; }
+    input[type=color] { width:52px; height:42px; padding:3px; border:1px solid var(--line); border-radius:12px; background:#fff1; }
+    .hex-input { width:112px; padding:9px 10px; border-radius:10px; border:1px solid var(--line); background:#080d24; color:#fff; text-align:center; text-transform:uppercase; }
+    .quick { display:flex; gap:7px; flex-wrap:wrap; justify-content:center; margin-top:14px; }
+    .chip { border:1px solid var(--line); color:var(--ink); background:#fff1; border-radius:999px; padding:7px 10px; font-size:.78rem; }
+    .chip:hover,.chip:focus-visible { border-color:var(--accent); background:#7de3ff22; }
+    .mix-panel { text-align:center; background:linear-gradient(145deg,#ffffff12,#ffffff06); }
+    .mix-swatch { border-radius:50%; min-height:180px; }
+    .mix-name { font-size:1.15rem; font-weight:800; margin:14px 0 4px; }
+    .mix-note { min-height:42px; margin:0; color:var(--muted); font-size:.88rem; }
+    .ratio { margin:15px 0 0; color:var(--muted); font-size:.8rem; }
+    input[type=range] { width:100%; accent-color:var(--accent); }
+    .controls { display:flex; justify-content:center; gap:10px; flex-wrap:wrap; margin:22px 0; }
+    .primary,.secondary { border-radius:14px; padding:11px 18px; border:1px solid transparent; font-weight:800; }
+    .primary { color:#081022; background:var(--accent); }
+    .secondary { color:var(--ink); background:#fff1; border-color:var(--line); }
+    .primary:hover,.secondary:hover { transform:translateY(-1px); filter:brightness(1.08); }
+    .info { display:grid; grid-template-columns:repeat(3,1fr); gap:12px; margin-top:20px; }
+    .info article { padding:15px; border:1px solid var(--line); border-radius:18px; background:#fff08; }
+    .info strong { display:block; margin-bottom:5px; }
+    .info span { color:var(--muted); font-size:.9rem; line-height:1.4; }
+    .fallback { color:var(--muted); text-align:center; margin:26px 0 0; font-size:.85rem; }
+    @media (max-width:720px) { .app { padding-top:16px; } .mixer { grid-template-columns:1fr 1fr; } .mix-panel { grid-column:1 / -1; grid-row:1; width:min(280px,100%); justify-self:center; } .left-panel { grid-column:1; grid-row:2; } .right-panel { grid-column:2; grid-row:2; } .swatch { min-height:120px; } .info { grid-template-columns:1fr; } }
+    @media (max-width:420px) { .panel { padding:14px 10px; border-radius:20px; } .hex-input { width:96px; } }
+  </style>
+</head>
+<body>
+<main class="app">
+  <header>
+    <div class="eyebrow">TiFgames · laborator creativ</div>
+    <h1>TiFcolors2</h1>
+    <p class="intro">Alege orice culoare în stânga și orice culoare în dreapta. În mijloc vezi imediat amestecul lor.</p>
+  </header>
+
+  <section class="mixer" aria-label="Mixer de culori">
+    <article class="panel left-panel">
+      <h2>Culoarea 1</h2>
+      <div class="swatch" id="swatch1" style="background:#ff4d6d" aria-label="Previzualizare culoarea 1"></div>
+      <output class="hex" id="hex1">#FF4D6D</output>
+      <div class="picker"><label for="color1">Alege</label><input id="color1" type="color" value="#ff4d6d"><input id="hexInput1" class="hex-input" value="#FF4D6D" maxlength="7" aria-label="Cod hexazecimal culoarea 1"></div>
+      <div class="quick" aria-label="Preseturi culoarea 1"><button class="chip" data-target="1" data-color="#ff4d6d">Coral</button><button class="chip" data-target="1" data-color="#ffd166">Soare</button><button class="chip" data-target="1" data-color="#06d6a0">Mentă</button><button class="chip" data-target="1" data-color="#118ab2">Ocean</button></div>
+    </article>
+
+    <article class="panel mix-panel">
+      <h2>Mixul</h2>
+      <div class="swatch mix-swatch" id="mixSwatch" style="background:#bd8e89" aria-label="Culoarea rezultată"></div>
+      <div class="mix-name" id="mixName">Coral + Coral</div>
+      <output class="hex" id="mixHex">#FF4D6D</output>
+      <p class="mix-note" id="mixNote">Amestec egal: jumătate din fiecare culoare.</p>
+      <label class="ratio" for="ratio">Proporție: <strong id="ratioLabel">50% / 50%</strong></label>
+      <input id="ratio" type="range" min="0" max="100" value="50" aria-label="Proporția culorilor">
+    </article>
+
+    <article class="panel right-panel">
+      <h2>Culoarea 2</h2>
+      <div class="swatch" id="swatch2" style="background:#118ab2" aria-label="Previzualizare culoarea 2"></div>
+      <output class="hex" id="hex2">#118AB2</output>
+      <div class="picker"><label for="color2">Alege</label><input id="color2" type="color" value="#118ab2"><input id="hexInput2" class="hex-input" value="#118AB2" maxlength="7" aria-label="Cod hexazecimal culoarea 2"></div>
+      <div class="quick" aria-label="Preseturi culoarea 2"><button class="chip" data-target="2" data-color="#ef476f">Zmeură</button><button class="chip" data-target="2" data-color="#073b4c">Noapte</button><button class="chip" data-target="2" data-color="#8338ec">Violet</button><button class="chip" data-target="2" data-color="#f77f00">Portocaliu</button></div>
+    </article>
+  </section>
+
+  <div class="controls"><button class="primary" id="randomize">🎲 Culori aleatorii</button><button class="secondary" id="swap">⇄ Schimbă culorile</button><button class="secondary" id="reset">↺ Resetează</button></div>
+  <section class="info" aria-label="Idei despre amestec">
+    <article><strong>Roșu + verde</strong><span>În lumina RGB, culorile se adună și devin mai deschise.</span></article>
+    <article><strong>Proporția contează</strong><span>Mută glisorul și vezi cum culoarea se apropie de una dintre surse.</span></article>
+    <article><strong>Încearcă orice</strong><span>Poți folosi selectorul de culoare sau orice cod hexazecimal valid.</span></article>
+  </section>
+  <p class="fallback">Toate controalele și culorile sunt incluse în acest singur fișier HTML.</p>
+</main>
+<script>
+(() => {
+  const state = { one:'#ff4d6d', two:'#118ab2', ratio:50 };
+  const $ = id => document.getElementById(id);
+  const names = { '#ff4d6d':'Coral', '#ffd166':'Soare', '#06d6a0':'Mentă', '#118ab2':'Ocean', '#ef476f':'Zmeură', '#073b4c':'Noapte', '#8338ec':'Violet', '#f77f00':'Portocaliu' };
+  const clean = value => /^#[0-9a-f]{6}$/i.test(value) ? value.toLowerCase() : null;
+  const rgb = hex => [1,3,5].map(i => parseInt(hex.slice(i,i+2),16));
+  const hex = values => '#' + values.map(v => Math.round(v).toString(16).padStart(2,'0')).join('');
+  function mix() { const a=rgb(state.one), b=rgb(state.two), t=state.ratio/100; return hex(a.map((v,i)=>v*(1-t)+b[i]*t)); }
+  function label(color) { return names[color] || color.toUpperCase(); }
+  function render() {
+    const result=mix(), t=state.ratio;
+    $('color1').value=state.one; $('color2').value=state.two; $('hexInput1').value=state.one.toUpperCase(); $('hexInput2').value=state.two.toUpperCase();
+    $('swatch1').style.background=state.one; $('swatch2').style.background=state.two; $('mixSwatch').style.background=result;
+    $('hex1').textContent=state.one.toUpperCase(); $('hex2').textContent=state.two.toUpperCase(); $('mixHex').textContent=result.toUpperCase();
+    $('mixName').textContent=label(state.one)+' + '+label(state.two); $('ratio').value=t; $('ratioLabel').textContent=(100-t)+'% / '+t+'%';
+    $('mixNote').textContent=t===50?'Amestec egal: jumătate din fiecare culoare.':t===0?'Doar culoarea 1.':t===100?'Doar culoarea 2.':'Mai multă culoare '+(t<50?'1':'2')+'.';
+  }
+  function setColor(which,value) { const valid=clean(value); if(!valid) return; state[which==='1'?'one':'two']=valid; render(); }
+  $('color1').addEventListener('input',e=>setColor('1',e.target.value)); $('color2').addEventListener('input',e=>setColor('2',e.target.value));
+  ['1','2'].forEach(which => $('hexInput'+which).addEventListener('change',e=>{ const value=e.target.value.trim(); if(clean(value)) setColor(which,value); else render(); }));
+  $('ratio').addEventListener('input',e=>{ state.ratio=+e.target.value; render(); });
+  document.querySelectorAll('.chip').forEach(button=>button.addEventListener('click',()=>setColor(button.dataset.target,button.dataset.color)));
+  $('randomize').addEventListener('click',()=>{ state.one=hex([0,1,2].map(()=>Math.random()*256)); state.two=hex([0,1,2].map(()=>Math.random()*256)); render(); });
+  $('swap').addEventListener('click',()=>{ [state.one,state.two]=[state.two,state.one]; render(); });
+  $('reset').addEventListener('click',()=>{ state.one='#ff4d6d'; state.two='#118ab2'; state.ratio=50; render(); });
+  render();
+})();
+</script>
+</body>
+</html>
